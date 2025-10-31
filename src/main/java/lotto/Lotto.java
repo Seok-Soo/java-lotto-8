@@ -32,5 +32,19 @@ public class Lotto {
         }
     }
 
+    public List<Integer> getNumbers(){
+        return Collections.unmodifiableList(numbers);
+    }
+
+    public int countMatch(List<Integer> winningNumbers){
+        int count = 0;
+        for (int num : numbers) {
+            if (winningNumbers.contains(num)){
+                count++;
+            }
+        }
+        return count;
+    }
+
     // TODO: 추가 기능 구현
 }
