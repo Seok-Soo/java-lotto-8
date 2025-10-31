@@ -46,5 +46,14 @@ public class Lotto {
         return count;
     }
 
+    public boolean hasBonus(int bonusNumber){
+        return numbers.contains(bonusNumber);
+    }
+
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
+
     // TODO: 추가 기능 구현
 }
