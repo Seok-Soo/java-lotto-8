@@ -1,7 +1,7 @@
 package lotto;
+
 import camp.nextstep.edu.missionutils.Randoms;
-import java.util.ArrayList;
-import java.util.List;
+
 import java.util.*;
 
 public class Lotto {
@@ -32,21 +32,21 @@ public class Lotto {
         }
     }
 
-    public List<Integer> getNumbers(){
+    public List<Integer> getNumbers() {
         return Collections.unmodifiableList(numbers);
     }
 
-    public int countMatch(List<Integer> winningNumbers){
+    public int countMatch(List<Integer> winningNumbers) {
         int count = 0;
         for (int num : numbers) {
-            if (winningNumbers.contains(num)){
+            if (winningNumbers.contains(num)) {
                 count++;
             }
         }
         return count;
     }
 
-    public boolean hasBonus(int bonusNumber){
+    public boolean hasBonus(int bonusNumber) {
         return numbers.contains(bonusNumber);
     }
 

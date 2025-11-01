@@ -1,6 +1,7 @@
 package lotto;
 
 import camp.nextstep.edu.missionutils.Console;
+
 import java.util.*;
 
 public class Application {
@@ -37,10 +38,10 @@ public class Application {
         }
     }
 
-    private static List<Integer> parseNumbers(String input){
+    private static List<Integer> parseNumbers(String input) {
         String[] tokens = input.split(",");
         List<Integer> numbers = new ArrayList<>();
-        for(String token : tokens){
+        for (String token : tokens) {
             numbers.add(Integer.parseInt(token.trim()));
         }
         return numbers;
