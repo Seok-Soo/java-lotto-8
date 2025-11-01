@@ -19,6 +19,14 @@ public class Application {
             System.out.println(lotto);
         }
 
+        System.out.println("\n당첨 번호를 입력해 주세요.");
+        List<Integer> winningNumbers = parseNumbers(Console.readLine());
+
+        System.out.println("\n보너스 번호를 입력해 주세요.");
+        int bonus = Integer.parseInt(Console.readLine());
+
+        printResult(lottoList, winningNumbers, bonus);
+
 
         // TODO: 프로그램 구현
     }
@@ -27,5 +35,30 @@ public class Application {
         if (money % 1000 != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위여야 합니다.");
         }
+    }
+
+    private static List<Integer> parseNumbers(String input){
+        String[] tokens = input.split(",");
+        List<Integer> numbers = new ArrayList<>();
+        for(String token : tokens){
+            numbers.add(Integer.parseInt(token.trim()));
+        }
+        return numbers;
+    }
+
+    private static void printResult(List<Lotto> lottoList, List<Integer> winningNumbers, int bonus) {
+        Map<Integer, Integer> result = new HashMap<>();
+
+        for (Lotto lotto : lottoList) {
+            int match = lotto.countMatch(winningNumbers);
+            boolean hasBonus = lotto.hasBonus(bonus);
+            int rank = 0;
+            if (rank != 0) {
+                result.put(rank, result.getOrDefault(rank, 0) + 1);
+            }
+        }
+
+        System.out.println("\n당첨 통계\n---");
+
     }
 }
