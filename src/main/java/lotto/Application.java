@@ -52,13 +52,30 @@ public class Application {
         for (Lotto lotto : lottoList) {
             int match = lotto.countMatch(winningNumbers);
             boolean hasBonus = lotto.hasBonus(bonus);
-            int rank = 0;
+            int rank = getRank(match, hasBonus);
             if (rank != 0) {
                 result.put(rank, result.getOrDefault(rank, 0) + 1);
             }
         }
 
         System.out.println("\n당첨 통계\n---");
+        printStatistics(result, lottoList.size());
+    }
 
+    private static int getRank(int match, boolean hasBonus) {
+        if (match == 6) return 1;
+        if (match == 5 && hasBonus) return 2;
+        if (match == 5) return 3;
+        if (match == 4) return 4;
+        if (match == 3) return 5;
+        return 0;
+    }
+
+    private static void printStatistics(Map<Integer, Integer> result, int totalCount) {
+        System.out.println("3개 일치 (5,000원) - " + result.getOrDefault(5, 0) + "개");
+        System.out.println("4개 일치 (50,000원) - " + result.getOrDefault(4, 0) + "개");
+        System.out.println("5개 일치 (1,500,000원) - " + result.getOrDefault(3, 0) + "개");
+        System.out.println("5개 일치, 보너스 볼 일치 (30,000,000원) - " + result.getOrDefault(2, 0) + "개");
+        System.out.println("6개 일치 (2,000,000,000원) - " + result.getOrDefault(1, 0) + "개");
     }
 }
