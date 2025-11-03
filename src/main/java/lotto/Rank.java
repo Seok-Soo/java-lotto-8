@@ -29,16 +29,11 @@ public enum Rank {
     }
 
     public static Rank valueOf(int matchCount, boolean hasBonus) {
-        for (Rank rank : values()) {
-            if (rank.matchCount == matchCount && rank.bonus == hasBonus) {
-                return rank;
-            }
-        }
-        // 보너스 없는 5개 일치 예외 처리
-        if (matchCount == 5 && !hasBonus) return THIRD;
+        if (matchCount == 6) return FIRST;
+        if (matchCount == 5 && hasBonus) return SECOND;
+        if (matchCount == 5) return THIRD;
         if (matchCount == 4) return FOURTH;
         if (matchCount == 3) return FIFTH;
-        if (matchCount == 6) return FIRST;
         return NONE;
     }
 }
