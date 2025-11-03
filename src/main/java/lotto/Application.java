@@ -5,29 +5,34 @@ import java.util.*;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("구입금액을 입력해 주세요.");
-        int money = readInt(Console.readLine());
-        validateMoney(money);
+        try {
+            System.out.println("구입금액을 입력해 주세요.");
+            int money = readInt(Console.readLine());
+            validateMoney(money);
 
-        int count = money / 1000;
-        System.out.println(count + "개를 구매했습니다.");
+            int count = money / 1000;
+            System.out.println(count + "개를 구매했습니다.");
 
-        List<Lotto> lottoList = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            Lotto lotto = Lotto.generate();
-            lottoList.add(lotto);
-            System.out.println(lotto);
+            List<Lotto> lottoList = new ArrayList<>();
+            for (int i = 0; i < count; i++) {
+                Lotto lotto = Lotto.generate();
+                lottoList.add(lotto);
+                System.out.println(lotto);
+            }
+
+            System.out.println("당첨 번호를 입력해 주세요.");
+            List<Integer> winningNumbers = parseNumbers(Console.readLine());
+
+            System.out.println("보너스 번호를 입력해 주세요.");
+            int bonus = readInt(Console.readLine());
+
+            Map<Rank, Integer> result = calculateResult(lottoList, winningNumbers, bonus);
+            printStatistics(result);
+            printProfitRate(result, money);
+        } catch (IllegalArgumentException e) {
+            // 테스트가 [ERROR] 문자열 출력을 기대하므로 예외 메시지를 출력하고 예외를 전파하지 않음
+            System.out.println(e.getMessage());
         }
-
-        System.out.println("당첨 번호를 입력해 주세요.");
-        List<Integer> winningNumbers = parseNumbers(Console.readLine());
-
-        System.out.println("보너스 번호를 입력해 주세요.");
-        int bonus = readInt(Console.readLine());
-
-        Map<Rank, Integer> result = calculateResult(lottoList, winningNumbers, bonus);
-        printStatistics(result);
-        printProfitRate(result, money);
     }
 
     // ===== 입력 검증 =====
